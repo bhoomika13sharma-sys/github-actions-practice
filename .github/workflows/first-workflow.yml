@@ -1,13 +1,28 @@
 
-name: My First Workflow
+
+name: Multiple Jobs Workflow
 
 on:
   push:
 
 jobs:
-  hello:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print success message
-        run: echo "Hello! My first GitHub Actions workflow is working!"
+      - name: Download code
+        uses: actions/checkout@v4
+
+      - name: Build message
+        run: echo "Build completed successfully!"
+
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run test
+        run: echo "Testing completed successfully!"
+
+      - name: Final message
+        run: echo "All tests passed!"
+
